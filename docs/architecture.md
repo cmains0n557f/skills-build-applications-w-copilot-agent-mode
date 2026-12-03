@@ -28,13 +28,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-- Presentation tier: Keep one page component per capability and use the shared API client with relative `/api` paths. Pages own presentation states (accessible loading, empty, and error messages) and render response data; API and business rules stay out of components.
-- Logic tier: Keep Express routes thin and put validation, persistence, aggregation, and recommendation rules in the service layer. Return deliberate 4xx responses for invalid or unknown client input, including malformed and nonexistent IDs; let unexpected failures reach the existing error middleware.
-- Data tier: Use Mongoose schemas with required fields and sensible defaults, including an empty team-members array. Keep references between users, teams, and activities; make seeding repeatable and additive so it preserves unrelated existing records and maintains both sides of seeded team membership.
-- Activity tracking: Accept `userId`, `teamId`, `type`, and positive `minutes`; validate both ID format and referenced records before writing. Store the corresponding user/team references, use one point per minute as the deterministic scoring rule, and set `occurredAt` when the activity is created.
-- Team management: Require a non-empty name and mascot, default omitted members to an empty array, and store member references. Return the submitted name and mascot in both create and list responses.
-- Leaderboard: Aggregate activity points by team, include teams with no activity at zero, sort descending by total, and assign ranks starting at 1.
-- Workout suggestions: Find the requested user by email, prefer a workout matching their fitness goal, and use recent activity as a fallback when no goal-matching workout exists. Include a short reason tying the suggestion to the goal or activity; return 4xx for an unknown email.
+- Presentation tier decision: Keep one page component per capability and use the shared API client with relative `/api` paths. Pages own presentation states (accessible loading, empty, and error messages) and render response data; API and business rules stay out of components.
+- Logic tier decision: Keep Express routes thin and put validation, persistence, aggregation, and recommendation rules in the service layer. Return deliberate 4xx responses for invalid or unknown client input, including malformed and nonexistent IDs; let unexpected failures reach the existing error middleware.
+- Data tier decision: Use Mongoose schemas with required fields and sensible defaults, including an empty team-members array. Keep references between users, teams, and activities; make seeding repeatable and additive so it preserves unrelated existing records and maintains both sides of seeded team membership.
+- Activity tracking approach: Accept `userId`, `teamId`, `type`, and positive `minutes`; validate both ID format and referenced records before writing. Store the corresponding user/team references, use one point per minute as the deterministic scoring rule, and set `occurredAt` when the activity is created.
+- Team management approach: Require a non-empty name and mascot, default omitted members to an empty array, and store member references. Return the submitted name and mascot in both create and list responses.
+- Leaderboard approach: Aggregate activity points by team, include teams with no activity at zero, sort descending by total, and assign ranks starting at 1.
+- Workout suggestions approach: Find the requested user by email, prefer a workout matching their fitness goal, and use recent activity as a fallback when no goal-matching workout exists. Include a short reason tying the suggestion to the goal or activity; return 4xx for an unknown email.
 - Authentication: Do not add authentication; it remains a follow-up challenge.
 
 ## Test plan
